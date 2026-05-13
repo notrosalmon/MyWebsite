@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIO TSUJIMOTO | OFFICIAL SITE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Settings */
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #0a0a0a;
+            --text-zinc-400: #a1a1aa;
+            --text-zinc-600: #52525b;
+            --border-zinc-800: #27272a;
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .max-w-7xl {
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Typography */
+        .rock-font {
+            font-family: 'Gabriola', cursive;
+        }
+
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+        .font-black { font-weight: 900; }
+        .font-bold { font-weight: 700; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            z-index: 50;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid var(--border-zinc-800);
+            padding: 1rem;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .logo {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 0, 0, 0.05);
+            white-space: nowrap;
+            z-index: -1;
+            animation: bg-pulse 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            letter-spacing: -0.05em;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .animate-reveal {
+            display: inline-block;
+            animation: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .hero-line {
+            height: 4px;
+            background-color: var(--primary-red);
+            animation: line-grow 1s 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+            width: 0;
+        }
+
+        .scroll-icon {
+            margin-top: 3rem;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+
+        /* Main Content Grid */
+        main {
+            padding-bottom: 6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+        }
+
+        .section-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-item {
+                flex-direction: row;
+            }
+            .section-item.reverse {
+                flex-direction: row-reverse;
+            }
+            .section-item.reverse .text-content {
+                text-align: right;
+            }
+        }
+
+        /* Image Glow Effect */
+        .image-container {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, var(--primary-red) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.25;
+            z-index: -1;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .image-container:hover::before {
+            opacity: 0.5;
+            transform: scale(1.1);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 400px;
+            border: 1px solid #333;
+            overflow: hidden;
+            display: block;
+            background-color: #000;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0%);
+            transition: filter 0.5s;
+        }
+
+        .image-container:hover img {
+            filter: grayscale(100%);
+        }
+
+        /* Cursor pointer for clickable images */
+        .clickable {
+            cursor: pointer;
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .content-h3 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .content-p {
+            color: var(--text-zinc-400);
+            font-size: 1.125rem;
+        }
+
+        /* Modal Logic (JavaScript-less) */
+        .modal-trigger-input {
+            display: none;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            background: #111;
+            padding: 40px;
+            border: 1px solid var(--border-zinc-800);
+            text-align: center;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+        }
+
+        #modal-trigger:checked ~ .modal-overlay-video,
+        #dtm-modal-trigger:checked ~ .modal-overlay-audio {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #modal-trigger:checked ~ .modal-overlay-video .modal-content,
+        #dtm-modal-trigger:checked ~ .modal-overlay-audio .modal-content {
+            transform: scale(1);
+        }
+
+        video, audio {
+            width: 100%;
+            display: block;
+        }
+
+        video {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .audio-player-ui {
+            padding: 20px;
+        }
+
+        .audio-player-ui h4 {
+            margin-bottom: 20px;
+            font-family: 'Gabriola', cursive;
+            font-size: 2rem;
+            color: var(--primary-red);
+        }
+
+        /* Footer & Instagram link */
+        footer {
+            padding: 4rem 1.5rem;
+            background-color: #050505;
+            border-top: 1px solid var(--border-zinc-800);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .insta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 12px 24px;
+            border: 1px solid var(--border-zinc-800);
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            z-index: 1;
+        }
+
+        /* ホバー時のグラデーション背景 */
+        .insta-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--insta-gradient);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .insta-link:hover {
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .insta-link:hover::before {
+            opacity: 1;
+        }
+
+        /* インスタ風アイコンの簡易再現 (SVG) */
+        .insta-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Animations */
+        @keyframes reveal {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes line-grow {
+            0% { width: 0; }
+            100% { width: 6rem; }
+        }
+
+        @keyframes bg-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Scroll Animation (CSS Only) */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @supports (animation-timeline: view()) {
+            .reveal-on-scroll {
+                animation: fade-in-up linear both;
+                animation-timeline: view();
+                animation-range: entry 10% cover 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal Logic: Video (Club) -->
+    <input type="checkbox" id="modal-trigger" class="modal-trigger-input">
+    <div class="modal-overlay modal-overlay-video">
+        <div class="modal-content">
+            <label for="modal-trigger" class="modal-close-btn">✕ CLOSE</label>
+            <video controls>
+                <source src="オーラル.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Modal Logic: Audio (DTM) -->
+    <input type="checkbox" id="dtm-modal-trigger" class="modal-trigger-input">
+    <div class="modal-overlay modal-overlay-audio">
+        <div class="modal-content">
+            <label for="dtm-modal-trigger" class="modal-close-btn">✕ CLOSE</label>
+            <div class="audio-player-ui">
+                <h4 class="rock-font">Original Track: Jazz Session</h4>
+                <audio controls>
+                    <source src="jazz(5_16) (2).wav" type="audio/wav">
+                    Your browser does not support the audio tag.
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <nav>
+        <div class="max-w-7xl nav-content">
+            <div class="rock-font logo">RIO TSUJIMOTO.</div>
+            <div class="nav-links">
+                <a href="#about">School</a>
+                <a href="#hobby">Hobby</a>
+                <a href="#band">Club</a>
+                <a href="#dtm">Skill</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-text rock-font">TSUJIMOTO</div>
+        <div>
+            <h1 class="italic uppercase font-black">
+                <span class="animate-reveal">Rio Tsujimoto</span>
+            </h1>
+        </div>
+        <div class="hero-line"></div>
+        <div class="scroll-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl">
+        
+        <!-- Section 1: School -->
+        <section id="about" class="section-item reveal-on-scroll">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="img/あおがく.jpg" alt="[青山学院大学のイメージ]">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2 class="section-title rock-font">01. School</h2>
+                <h3 class="content-h3">青山学院大学</h3>
+                <p class="content-p">渋谷にキャンパスを構える青山学院大学に通っています。<br>経済学部で、現在三年生です。</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Hobby -->
+        <section id="hobby" class="section-item reverse reveal-on-scroll">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="img/CB540DBE-3C93-43B1-9F1A-88FC43AFAF68.jpg" alt="[散歩とゲームのイメージ]">
+                </div>
+            </div>
+            <div class="text-content">
+                <h2 class="section-title rock-font">02. Hobby</h2>
+                <h3 class="content-h3">散歩 ＆ ゲーム</h3>
+                <p class="content-p">趣味は散歩とゲームです。<br>音楽を聴きながら夜中に散歩するのが好きです。<br>ゲームは主にRPGを好みます。</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Club -->
+        <section id="band" class="section-item reveal-on-scroll">
+            <label for="modal-trigger" class="image-container clickable">
+                <div class="image-wrapper">
+                    <img src="img/ｇｔｇｔ.jpg" alt="[ギターボーカルのイメージ]">
+                </div>
+            </label>
+            <div class="text-content">
+                <h2 class="section-title rock-font">03. Club</h2>
+                <h3 class="content-h3">ギターボーカル</h3>
+                <p class="content-p">バンドサークルに所属し、ギターボーカルとして活動。<br>月に一回ライブハウスでコピーバンドのライブをしています。<br><span style="color: var(--primary-red); font-size: 0.8rem; font-weight: bold;">(画像をクリックして動画を再生)</span></p>
+            </div>
+        </section>
+
+        <!-- Section 4: Skill -->
+        <section id="dtm" class="section-item reverse reveal-on-scroll">
+            <label for="dtm-modal-trigger" class="image-container clickable">
+                <div class="image-wrapper">
+                    <img src="img/スクリーンショット (37).png" alt="[DTM制作のイメージ]">
+                </div>
+            </label>
+            <div class="text-content">
+                <h2 class="section-title rock-font">04. Skill</h2>
+                <h3 class="content-h3">DTM・作曲</h3>
+                <p class="content-p">高校生の頃から独学でDTM（Desktop Music）を開始。<br>様々なジャンルの音楽を作ることができます。<br><span style="color: var(--primary-red); font-size: 0.8rem; font-weight: bold;">(画像をクリックして楽曲を再生)</span></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="rock-font footer-logo">RIO TSUJIMOTO</div>
+        <div class="social-container">
+            <a href="https://www.instagram.com/notrosalmon" target="_blank" rel="noopener noreferrer" class="insta-link">
+                <svg class="insta-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                INSTAGRAM
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
